@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1>Billing Management</h1>
+
+<form method="POST" class="form-box">
+    <select name="patient_id" required>
+        <option value="">Select Patient</option>
+        {% for patient in patients %}
+        <option value="{{ patient.patient_id }}">{{ patient.name }}</option>
+        {% endfor %}
+    </select>
+
+    <input type="number" name="amount" placeholder="Bill Amount" required>
+
+    <select name="payment_status" required>
+        <option>Pending</option>
+        <option>Paid</option>
+    </select>
+
+    <input type="date" name="bill_date" required>
+
+    <button type="submit">Generate Bill</button>
+</form>
+
+<table>
+    <tr>
+        <th>Bill ID</th>
+        <th>Patient</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Date</th>
+    </tr>
+
+    {% for bill in bills %}
+    <tr>
+        <td>{{ bill.bill_id }}</td>
+        <td>{{ bill.patient_name }}</td>
+        <td>{{ bill.amount }}</td>
+        <td>{{ bill.payment_status }}</td>
+        <td>{{ bill.bill_date }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

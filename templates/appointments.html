@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1>Appointment Management</h1>
+
+<form method="POST" class="form-box">
+    <select name="patient_id" required>
+        <option value="">Select Patient</option>
+        {% for patient in patients %}
+        <option value="{{ patient.patient_id }}">{{ patient.name }}</option>
+        {% endfor %}
+    </select>
+
+    <select name="doctor_id" required>
+        <option value="">Select Doctor</option>
+        {% for doctor in doctors %}
+        <option value="{{ doctor.doctor_id }}">
+            {{ doctor.name }} - {{ doctor.specialization }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <input type="date" name="appointment_date" required>
+    <input type="time" name="appointment_time" required>
+
+    <button type="submit">Book Appointment</button>
+</form>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Patient</th>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+    </tr>
+
+    {% for appointment in appointments %}
+    <tr>
+        <td>{{ appointment.appointment_id }}</td>
+        <td>{{ appointment.patient_name }}</td>
+        <td>{{ appointment.doctor_name }}</td>
+        <td>{{ appointment.appointment_date }}</td>
+        <td>{{ appointment.appointment_time }}</td>
+        <td>{{ appointment.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

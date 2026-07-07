@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1>Medical Records</h1>
+
+<form method="POST" class="form-box">
+    <select name="patient_id" required>
+        <option value="">Select Patient</option>
+        {% for patient in patients %}
+        <option value="{{ patient.patient_id }}">{{ patient.name }}</option>
+        {% endfor %}
+    </select>
+
+    <input type="text" name="diagnosis" placeholder="Diagnosis" required>
+    <input type="text" name="treatment" placeholder="Treatment" required>
+    <input type="date" name="record_date" required>
+
+    <button type="submit">Add Record</button>
+</form>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Patient</th>
+        <th>Diagnosis</th>
+        <th>Treatment</th>
+        <th>Date</th>
+    </tr>
+
+    {% for record in records %}
+    <tr>
+        <td>{{ record.record_id }}</td>
+        <td>{{ record.patient_name }}</td>
+        <td>{{ record.diagnosis }}</td>
+        <td>{{ record.treatment }}</td>
+        <td>{{ record.record_date }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

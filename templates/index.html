@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="hero-panel">
+    <div>
+        <p class="eyebrow">Hospital Dashboard</p>
+        <h1>Hospital Management System</h1>
+        <p class="hero-text">
+            Manage patients, doctors, appointments, medical records, and billing from one simple dashboard.
+        </p>
+    </div>
+
+    <div class="hero-actions">
+        <a href="/patients">Add Patient</a>
+        <a href="/appointments">Book Appointment</a>
+    </div>
+</section>
+
+<div class="cards two-cards">
+    <div class="card stat-blue">
+        <h3>Total Patients</h3>
+        <p>{{ patients }}</p>
+    </div>
+
+    <div class="card stat-green">
+        <h3>Total Doctors</h3>
+        <p>{{ doctors }}</p>
+    </div>
+</div>
+
+<section class="quick-links">
+    <a href="/patients">Patient Management</a>
+    <a href="/doctors">Doctor Management</a>
+    <a href="/appointments">Appointment Booking</a>
+    <a href="/medical_records">Medical Records</a>
+    <a href="/billing">Billing</a>
+</section>
+{% endblock %}
